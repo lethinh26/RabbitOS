@@ -39,7 +39,7 @@ for f in "$work"/* "$work"/.[!.]* "$work"/..?*; do
   [[ -e "$f" || -L "$f" ]] || continue
   [[ ! -L "$f" ]] || die 'symlink in workdir'
   case "${f##*/}" in
-    .deploy.lock|release.env|secrets|deploying|current.env|staging-ca.crt|deploy.log|smoke.html|smoke.json) ;;
+    .deploy.lock|release.env|compose.staging.yml|secrets|deploying|current.env|staging-ca.crt|deploy.log|smoke.html|smoke.json) ;;
     *) die 'workdir contains unrelated files' ;;
   esac
 done
@@ -49,15 +49,17 @@ exec 9>>"$work/.deploy.lock"; flock -n 9 || die 'another deployment owns this wo
 [[ ! -e "$work/deploying" ]] || die 'previous attempt incomplete; retain state for operator review'
 project="rabbit-staging-$(printf '%s' "$work" | sha256sum | cut -c1-16)"
 export RABBIT_STAGING_SECRETS="$work/secrets"
+compose_file="$work/compose.staging.yml"
 canonical_manifest(){ printf 'RABBIT_APP_IMAGE=%s\nRABBIT_WEB_IMAGE=%s\nRELEASE_VERSION=%s\n' "$RABBIT_APP_IMAGE" "$RABBIT_WEB_IMAGE" "$RELEASE_VERSION"; }
 if [[ -e "$work/release.env" ]]; then
   [[ -f "$work/release.env" && "$(stat -c %u:%a:%h "$work/release.env")" == "$(id -u):600:1" ]] || die 'invalid stored manifest'
   cmp -s "$work/release.env" <(canonical_manifest) || die 'different release refused; separate reviewed backup/update procedure required'
   [[ -f "$work/current.env" ]] || die 'previous attempt incomplete; operator review required'
+  [[ -f "$compose_file" && "$(stat -c %u:%a:%h "$compose_file")" == "$(id -u):600:1" ]] && cmp -s "$compose_file" "$script_dir/compose.staging.yml" || die 'stored compose configuration differs'
 else
-  [[ ! -e "$work/secrets" && ! -e "$work/current.env" ]] || die 'unmarked staging state exists'
+  [[ ! -e "$work/secrets" && ! -e "$work/current.env" && ! -e "$compose_file" ]] || die 'unmarked staging state exists'
 fi
-compose(){ docker_local compose --env-file "$work/release.env" --project-directory "$script_dir" -p "$project" -f "$script_dir/compose.staging.yml" "$@"; }
+compose(){ docker_local compose --env-file "$work/release.env" --project-directory "$work" -p "$project" -f "$compose_file" "$@"; }
 # Never adopt an existing project with a matching name on initial deploy.
 project_objects(){
   docker_local ps -aq --filter "label=com.docker.compose.project=$project"
@@ -89,6 +91,7 @@ for f in deploy.log staging-ca.crt smoke.html smoke.json current.env deploying; 
 done
 # Manifest and initialization marker are created once, never overwritten.
 if [[ ! -e "$work/release.env" ]]; then
+  (set -o noclobber; cat "$script_dir/compose.staging.yml" > "$compose_file")
   (set -o noclobber; canonical_manifest > "$work/release.env")
 fi
 (set -o noclobber; printf '%s\n' "$RELEASE_VERSION" > "$work/deploying")
