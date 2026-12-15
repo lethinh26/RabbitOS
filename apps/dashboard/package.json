@@ -1,0 +1,10 @@
+{
+  "name": "@rabbit/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rabbit/contracts": "workspace:*",
+    "@rabbit/ui": "workspace:*"
+  }
+}

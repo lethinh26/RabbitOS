@@ -1,0 +1,14 @@
+{
+  "name": "@rabbit/ai-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rabbit/contracts": "workspace:*",
+    "@rabbit/database": "workspace:*",
+    "@rabbit/security": "workspace:*"
+  }
+}

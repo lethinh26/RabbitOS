@@ -1,0 +1,20 @@
+{
+  "name": "@rabbit/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rabbit/contracts": "workspace:*",
+    "@rabbit/config": "workspace:*",
+    "@rabbit/logger": "workspace:*",
+    "@rabbit/database": "workspace:*",
+    "@rabbit/security": "workspace:*",
+    "@rabbit/community": "workspace:*",
+    "@rabbit/events": "workspace:*",
+    "@rabbit/queue": "workspace:*",
+    "@rabbit/ai-core": "workspace:*",
+    "@rabbit/intelligence": "workspace:*",
+    "@rabbit/renderer": "workspace:*",
+    "@rabbit/discord": "workspace:*"
+  }
+}

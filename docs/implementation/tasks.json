@@ -1,0 +1,990 @@
+{
+  "baseline": "1705e18",
+  "tasks": [
+    {
+      "id": "P0-01",
+      "title": "Scaffold pnpm/Turbo strict TS",
+      "dependsOn": [],
+      "requirements": [
+        "R-20"
+      ],
+      "acceptance": [
+        "A-OPS-01"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P0-02",
+      "title": "Shared contracts, env, logging, ADR",
+      "dependsOn": [
+        "P0-01"
+      ],
+      "requirements": [
+        "R-02",
+        "R-16",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-SEC-01",
+        "A-SEC-05",
+        "A-OPS-01"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P0-03",
+      "title": "Local PG/Redis, CI, fixture, test setup",
+      "dependsOn": [
+        "P0-01",
+        "P0-02"
+      ],
+      "requirements": [
+        "R-20"
+      ],
+      "acceptance": [
+        "A-OPS-01",
+        "A-OPS-03"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P1-01",
+      "title": "Guild/member/settings and tenant database",
+      "dependsOn": [
+        "P0-02",
+        "P0-03"
+      ],
+      "requirements": [
+        "R-16",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-SEC-01",
+        "A-SEC-02",
+        "A-SEC-08"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P1-02",
+      "title": "Discord OAuth and sessions",
+      "dependsOn": [
+        "P1-01"
+      ],
+      "requirements": [
+        "R-16"
+      ],
+      "acceptance": [
+        "A-SEC-01",
+        "A-SEC-06"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P1-03",
+      "title": "Gateway, permission and context broker",
+      "dependsOn": [
+        "P1-01"
+      ],
+      "requirements": [
+        "R-16",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-SEC-02",
+        "A-OPS-03"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P1-04",
+      "title": "Rabbit Rose shell and setup",
+      "dependsOn": [
+        "P1-02",
+        "P1-03"
+      ],
+      "requirements": [
+        "R-16",
+        "R-17"
+      ],
+      "acceptance": [
+        "A-UI-01",
+        "A-UI-03",
+        "A-UI-05"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P2-01",
+      "title": "Outbox, action executor, reconciliation",
+      "dependsOn": [
+        "P1-01",
+        "P1-03"
+      ],
+      "requirements": [
+        "R-02",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-OPS-03",
+        "A-AI-12"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P2-02",
+      "title": "Rule-first gate, dedup, ephemeral context",
+      "dependsOn": [
+        "P2-01"
+      ],
+      "requirements": [
+        "R-02",
+        "R-04",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-AI-01",
+        "A-AI-04",
+        "A-MOD-07",
+        "A-MOD-08",
+        "A-SEC-03"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P2-03",
+      "title": "Provider adapter, credential security",
+      "dependsOn": [
+        "P1-01"
+      ],
+      "requirements": [
+        "R-07",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-AI-07",
+        "A-AI-10",
+        "A-SEC-04",
+        "A-SEC-05",
+        "A-SEC-09"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P2-04",
+      "title": "Router, admission, quota and budget",
+      "dependsOn": [
+        "P2-01",
+        "P2-03"
+      ],
+      "requirements": [
+        "R-07",
+        "R-18",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-AI-06",
+        "A-AI-07",
+        "A-AI-10",
+        "A-AI-12",
+        "A-OPS-05"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P3-01",
+      "title": "Wallet, Coin ledger, purchases and daily",
+      "dependsOn": [
+        "P2-01"
+      ],
+      "requirements": [
+        "R-12"
+      ],
+      "acceptance": [
+        "A-COIN-01",
+        "A-COIN-02"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P3-02",
+      "title": "XP/Level atomic progression",
+      "dependsOn": [
+        "P3-01",
+        "P2-02"
+      ],
+      "requirements": [
+        "R-10",
+        "R-12"
+      ],
+      "acceptance": [
+        "A-LEVEL-01",
+        "A-LEVEL-02",
+        "A-LEVEL-03",
+        "A-LEVEL-05"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P3-03",
+      "title": "Rank roles, SVG/PNG renderer",
+      "dependsOn": [
+        "P3-02"
+      ],
+      "requirements": [
+        "R-11"
+      ],
+      "acceptance": [
+        "A-LEVEL-04",
+        "A-LEVEL-06"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P3-04",
+      "title": "Community API, bot and dashboard",
+      "dependsOn": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P1-04"
+      ],
+      "requirements": [
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-15",
+        "R-17"
+      ],
+      "acceptance": [
+        "A-AI-04",
+        "A-COIN-01",
+        "A-COIN-02",
+        "A-UI-01",
+        "A-UI-03"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P4-01",
+      "title": "Report creation and restricted evidence",
+      "dependsOn": [
+        "P1-01",
+        "P2-01"
+      ],
+      "requirements": [
+        "R-13",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-REP-03",
+        "A-REP-04",
+        "A-SEC-07"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P4-02",
+      "title": "Warnings, policy and Jail executor",
+      "dependsOn": [
+        "P2-01",
+        "P1-03"
+      ],
+      "requirements": [
+        "R-14"
+      ],
+      "acceptance": [
+        "A-JAIL-01",
+        "A-JAIL-02",
+        "A-JAIL-03",
+        "A-JAIL-04",
+        "A-SEC-02"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P4-03",
+      "title": "Atomic shared report review",
+      "dependsOn": [
+        "P4-01",
+        "P4-02",
+        "P3-01"
+      ],
+      "requirements": [
+        "R-13",
+        "R-15"
+      ],
+      "acceptance": [
+        "A-REP-01",
+        "A-REP-02",
+        "A-REP-04",
+        "A-REP-05"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P4-04",
+      "title": "Appeals, inbox, audit and SSE",
+      "dependsOn": [
+        "P4-01",
+        "P4-02",
+        "P4-03",
+        "P1-04"
+      ],
+      "requirements": [
+        "R-13",
+        "R-15",
+        "R-17",
+        "R-24"
+      ],
+      "acceptance": [
+        "A-REP-05",
+        "A-REP-06",
+        "A-UI-02",
+        "A-SEC-01",
+        "A-SEC-02"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P5-01",
+      "title": "Chat session and debounce",
+      "dependsOn": [
+        "P2-02",
+        "P2-04"
+      ],
+      "requirements": [
+        "R-01"
+      ],
+      "acceptance": [
+        "A-AI-02",
+        "A-AI-03"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P5-02",
+      "title": "Exact intent, contextual chat and read tools",
+      "dependsOn": [
+        "P5-01",
+        "P3-04"
+      ],
+      "requirements": [
+        "R-01",
+        "R-02",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-AI-04",
+        "A-AI-08",
+        "A-AI-11"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P5-03",
+      "title": "Versioned Personality Studio",
+      "dependsOn": [
+        "P5-01",
+        "P1-04"
+      ],
+      "requirements": [
+        "R-06",
+        "R-17"
+      ],
+      "acceptance": [
+        "A-UI-04"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P5-04",
+      "title": "Explicit memory and consent",
+      "dependsOn": [
+        "P5-01",
+        "P5-02",
+        "P5-03"
+      ],
+      "requirements": [
+        "R-05",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-MEM-01",
+        "A-MEM-02",
+        "A-MEM-03",
+        "A-MEM-04",
+        "A-SEC-08"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P6-01",
+      "title": "Local risk and context scope",
+      "dependsOn": [
+        "P2-02"
+      ],
+      "requirements": [
+        "R-03",
+        "R-04"
+      ],
+      "acceptance": [
+        "A-MOD-01",
+        "A-MOD-02",
+        "A-MOD-03",
+        "A-MOD-04",
+        "A-MOD-05",
+        "A-MOD-06",
+        "A-MOD-07",
+        "A-SEC-03"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P6-02",
+      "title": "Structured moderation batch",
+      "dependsOn": [
+        "P6-01",
+        "P2-04"
+      ],
+      "requirements": [
+        "R-03",
+        "R-04"
+      ],
+      "acceptance": [
+        "A-AI-05",
+        "A-AI-09",
+        "A-MOD-08"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P6-03",
+      "title": "Moderation mode and consequence gates",
+      "dependsOn": [
+        "P6-02",
+        "P4-02"
+      ],
+      "requirements": [
+        "R-03",
+        "R-08",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-MOD-02",
+        "A-MOD-08",
+        "A-MOD-09",
+        "A-AI-08"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P6-04",
+      "title": "Staff review UI and degraded operation",
+      "dependsOn": [
+        "P6-02",
+        "P6-03",
+        "P4-04"
+      ],
+      "requirements": [
+        "R-03",
+        "R-19"
+      ],
+      "acceptance": [
+        "A-AI-11",
+        "A-UI-02",
+        "A-UI-03"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P7-01",
+      "title": "Knowledge FTS and optional vectors",
+      "dependsOn": [
+        "P5-02",
+        "P1-01"
+      ],
+      "requirements": [
+        "R-06",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-RAG-01",
+        "A-RAG-02",
+        "A-SEC-03"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P7-02",
+      "title": "Rules and prompt versions",
+      "dependsOn": [
+        "P6-03",
+        "P5-03"
+      ],
+      "requirements": [
+        "R-06",
+        "R-08"
+      ],
+      "acceptance": [
+        "A-AI-09",
+        "A-UI-04",
+        "A-MOD-09"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P7-03",
+      "title": "Feedback, synthetic eval and approval",
+      "dependsOn": [
+        "P6-03",
+        "P7-02"
+      ],
+      "requirements": [
+        "R-08"
+      ],
+      "acceptance": [
+        "A-MOD-09"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P7-04",
+      "title": "AI usage, decisions, routing dashboard",
+      "dependsOn": [
+        "P2-04",
+        "P7-03"
+      ],
+      "requirements": [
+        "R-18",
+        "R-07",
+        "R-17"
+      ],
+      "acceptance": [
+        "A-AI-06",
+        "A-AI-07",
+        "A-AI-10",
+        "A-AI-12",
+        "A-UI-03",
+        "A-SEC-05"
+      ],
+      "priority": "P1",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P8-01",
+      "title": "Typed admin plan and confirmation",
+      "dependsOn": [
+        "P4-04",
+        "P5-02",
+        "P7-02"
+      ],
+      "requirements": [
+        "R-23"
+      ],
+      "acceptance": [
+        "A-AI-08",
+        "A-SEC-02"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P8-02",
+      "title": "AFK/counting/welcome/interactions",
+      "dependsOn": [
+        "P3-04",
+        "P2-02"
+      ],
+      "requirements": [
+        "R-09"
+      ],
+      "acceptance": [
+        "A-ENG-01"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P8-03",
+      "title": "Events, polls, giveaway",
+      "dependsOn": [
+        "P3-01",
+        "P2-01"
+      ],
+      "requirements": [
+        "R-09",
+        "R-12"
+      ],
+      "acceptance": [
+        "A-ENG-02"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P8-04",
+      "title": "Ticket/minigame/Rank Studio/seasons/voice XP",
+      "dependsOn": [
+        "P3-04",
+        "P5-04",
+        "P7-01"
+      ],
+      "requirements": [
+        "R-09",
+        "R-11",
+        "R-12",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-ENG-02",
+        "A-ENG-03",
+        "A-LEVEL-06"
+      ],
+      "priority": "P2",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P9-01",
+      "title": "Legacy validation, import and reconcile",
+      "dependsOn": [
+        "P3-04",
+        "P4-04"
+      ],
+      "requirements": [
+        "R-22"
+      ],
+      "acceptance": [
+        "A-MIG-01",
+        "A-MIG-02",
+        "A-JAIL-04"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P9-02",
+      "title": "Docker/CI/release/deploy/rollback",
+      "dependsOn": [
+        "P0-03"
+      ],
+      "requirements": [
+        "R-20"
+      ],
+      "acceptance": [
+        "A-OPS-01",
+        "A-OPS-02"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P9-03",
+      "title": "Backup/restore/monitoring",
+      "dependsOn": [
+        "P2-01",
+        "P9-02"
+      ],
+      "requirements": [
+        "R-20",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-OPS-03",
+        "A-OPS-04",
+        "A-SEC-08"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P9-04",
+      "title": "Full QA, security, recovery and load",
+      "dependsOn": [
+        "P8-01",
+        "P8-02",
+        "P8-03",
+        "P8-04",
+        "P9-01",
+        "P9-02",
+        "P9-03"
+      ],
+      "requirements": [
+        "R-17",
+        "R-19",
+        "R-20",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-OPS-05",
+        "A-UI-05"
+      ],
+      "priority": "P0",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "P10-01",
+      "title": "Owner inputs and approval gate",
+      "dependsOn": [],
+      "requirements": [
+        "R-20",
+        "R-21"
+      ],
+      "acceptance": [
+        "A-SEC-09"
+      ],
+      "priority": "P0",
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    {
+      "id": "P10-02",
+      "title": "Authorized live test guild and synthetic eval",
+      "dependsOn": [
+        "P9-04",
+        "P10-01"
+      ],
+      "requirements": [
+        "R-20",
+        "R-07",
+        "R-16"
+      ],
+      "acceptance": [
+        "A-OPS-02",
+        "A-OPS-03"
+      ],
+      "priority": "P0",
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    {
+      "id": "P10-03",
+      "title": "Authorized production cutover",
+      "dependsOn": [
+        "P10-02"
+      ],
+      "requirements": [
+        "R-20",
+        "R-22"
+      ],
+      "acceptance": [
+        "A-OPS-02",
+        "A-OPS-04"
+      ],
+      "priority": "P0",
+      "status": "BLOCKED",
+      "evidence": []
+    }
+  ],
+  "regressions": [
+    {
+      "id": "EXT-01",
+      "task": "P3-02",
+      "description": "Redis restart/lease expiry and durable cooldown",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-02",
+      "task": "P3-02",
+      "description": "Manual downgrade/re-cross reward",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-03",
+      "task": "P4-03",
+      "description": "Concurrent distinct reports and reporter day cap",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-04",
+      "task": "P4-03",
+      "description": "Shared incident across report/manual/semantic",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-05",
+      "task": "P4-02",
+      "description": "Warning revoke/expiry and re-cross",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-06",
+      "task": "P1-03",
+      "description": "Role revoked between preview and commit",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-07",
+      "task": "P4-04",
+      "description": "SSE session revoke and guild switch",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-08",
+      "task": "P2-02",
+      "description": "Context TTL and no AOF plaintext",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-09",
+      "task": "P2-03",
+      "description": "Provider disabled/revoked in flight",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-10",
+      "task": "P2-04",
+      "description": "Budget crash/retry/reconcile",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-11",
+      "task": "P5-04",
+      "description": "Deletion during inference",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-12",
+      "task": "P5-01",
+      "description": "Edit/delete before flush and stale response",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-13",
+      "task": "P6-03",
+      "description": "Guarded-auto consequence Jail",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-14",
+      "task": "P9-01",
+      "description": "Migration final delta/crash resume",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-15",
+      "task": "P9-01",
+      "description": "Cutover rollback with new writes",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-16",
+      "task": "P9-02",
+      "description": "Incompatible migration rollback refusal",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-17",
+      "task": "P9-02",
+      "description": "Concurrent deployment lock",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-18",
+      "task": "P7-03",
+      "description": "Feedback/holdout/approval/rollback",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-19",
+      "task": "P3-04",
+      "description": "Shared use case parity",
+      "status": "TODO",
+      "evidence": []
+    },
+    {
+      "id": "EXT-20",
+      "task": "P1-04",
+      "description": "Page permission and failure states",
+      "status": "TODO",
+      "evidence": []
+    }
+  ]
+}

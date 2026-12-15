@@ -1,0 +1,3 @@
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
+export default tseslint.config({ ignores: ['**/dist/**','**/node_modules/**','**/coverage/**','**/test-results/**','**/playwright-report/**','.local/**'] }, js.configs.recommended, ...tseslint.configs.recommended, { files: ['**/*.ts','**/*.tsx'], rules: { '@typescript-eslint/no-explicit-any': 'error', '@typescript-eslint/no-unused-vars': ['error',{argsIgnorePattern:'^_',varsIgnorePattern:'^_'}], 'no-undef':'off' } },{files:['**/*.mjs','**/*.js'],languageOptions:{globals:{process:'readonly',console:'readonly',URL:'readonly',Buffer:'readonly'}}});

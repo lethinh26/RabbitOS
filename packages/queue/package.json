@@ -1,0 +1,14 @@
+{
+  "name": "@rabbit/queue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rabbit/contracts": "workspace:*",
+    "@rabbit/events": "workspace:*",
+    "@rabbit/database": "workspace:*"
+  }
+}

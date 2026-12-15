@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "packages/contracts/src/**/*.ts",
+    "packages/config/src/**/*.ts",
+    "packages/logger/src/**/*.ts",
+    "vitest.config.ts"
+  ]
+}
