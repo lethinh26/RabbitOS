@@ -13,6 +13,7 @@
     "@rabbit/events": "workspace:*",
     "@rabbit/queue": "workspace:*",
     "@rabbit/discord": "workspace:*",
-    "@rabbit/intelligence": "workspace:*"
+    "@rabbit/intelligence": "workspace:*",
+    "@rabbit/renderer": "workspace:*"
   }
 }

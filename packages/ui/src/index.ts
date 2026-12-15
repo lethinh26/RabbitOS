@@ -1,0 +1,1 @@
+export const rabbitRose={background:'#FFFFFF',sidebar:'#FFFAFB',mutedSurface:'#FFF1F3',secondary:'#F8F7F7',rose400:'#E98296',rose100:'#FCE4EA',primary:'#B83D58',pressed:'#873047',border:'#F1DDE2',controlBorder:'#C7A3AD',text:'#292326',muted:'#66585E',success:'#24784B',warning:'#8F5B16',danger:'#B42338'} as const;

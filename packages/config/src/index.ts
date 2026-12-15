@@ -24,6 +24,8 @@ const schema=z.object({
   ROLE_BROKER_SECRET:z.string().min(32).optional(),
   BOT_WORKER_SECRET:z.string().min(32).optional(),
   AI_MASTER_KEY:z.string().min(32).optional(),
+  EVIDENCE_MASTER_KEY:z.string().regex(/^(?:[a-fA-F0-9]{64}|[A-Za-z0-9+/]{43}=)$/).optional(),
+  EVIDENCE_KEY_VERSION:bounded(1,1,2147483647),
   AI_KEY_VERSION:z.string().min(1).default('1'),
   DISCORD_LIVE_ENABLED:bool,
   DISCORD_MESSAGE_CONTENT_ENABLED:bool,
@@ -50,11 +52,11 @@ const schema=z.object({
 });
 export type RuntimeConfig=z.infer<typeof schema>;
 export class ConfigError extends Error {constructor(fields:readonly string[]){super('Invalid or missing configuration: '+fields.join(', '));this.name='ConfigError';}}
-const fileKeys=['DATABASE_URL','REDIS_URL','DISCORD_BOT_TOKEN','DISCORD_CLIENT_SECRET','SESSION_SECRET','ROLE_BROKER_SECRET','BOT_WORKER_SECRET','AI_MASTER_KEY'] as const;
+const fileKeys=['DATABASE_URL','REDIS_URL','DISCORD_BOT_TOKEN','DISCORD_CLIENT_SECRET','SESSION_SECRET','ROLE_BROKER_SECRET','BOT_WORKER_SECRET','AI_MASTER_KEY','EVIDENCE_MASTER_KEY'] as const;
 export function loadConfig(kind:ProcessKind,source:NodeJS.ProcessEnv=process.env):RuntimeConfig {
   const values:Record<string,string|undefined>={...source};
   for(const key of fileKeys){
-    const authorized=key==='DATABASE_URL'||key==='REDIS_URL'||(key==='DISCORD_BOT_TOKEN'&&kind==='bot')||((key==='DISCORD_CLIENT_SECRET'||key==='SESSION_SECRET')&&kind==='api')||(key==='ROLE_BROKER_SECRET'&&(kind==='api'||kind==='bot'))||(key==='BOT_WORKER_SECRET'&&(kind==='bot'||kind==='worker'))||(key==='AI_MASTER_KEY'&&(kind==='api'||kind==='worker'));
+    const authorized=key==='DATABASE_URL'||key==='REDIS_URL'||(key==='DISCORD_BOT_TOKEN'&&kind==='bot')||((key==='DISCORD_CLIENT_SECRET'||key==='SESSION_SECRET'||key==='EVIDENCE_MASTER_KEY')&&kind==='api')||(key==='ROLE_BROKER_SECRET'&&(kind==='api'||kind==='bot'))||(key==='BOT_WORKER_SECRET'&&(kind==='bot'||kind==='worker'))||(key==='AI_MASTER_KEY'&&(kind==='api'||kind==='worker'));
     if(!authorized){delete values[key];continue;}
     const file=source[key+'_FILE'];
     if(file!==undefined){

@@ -1,0 +1,33 @@
+.sidebar-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.sidebar nav{overflow:auto;overscroll-behavior:contain}
+.sidebar-bottom{flex-shrink:0}
+.page-content{display:contents}
+.page-content[hidden]{display:none}
+.connection-notice{background:var(--surface);border:1px solid var(--border);padding:10px 14px;border-radius:8px;font-size:13px}
+.page-header>div,.overview-banner>div,.shop-item>div{min-width:0;overflow-wrap:anywhere}
+.shop-item .actions{flex-shrink:1}
+.rank-download{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:10px}
+.rank-download select{min-width:125px}
+.engagement-config-form{margin-top:0}
+.panel .notice{margin-bottom:12px}
+.error-note{margin-top:8px;color:var(--rose-dark);font-size:13px}
+.attachment-section{border-top:1px solid var(--border);margin:16px 0;padding-top:14px}
+.attachment-section h3{margin-bottom:5px}
+@media (max-width:767px){
+ .app-shell{display:block}
+ .sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:min(290px,85vw);transform:translateX(-100%);visibility:hidden}
+ .sidebar-open{transform:none;visibility:visible}
+ .mobile-menu{display:inline-flex;min-width:44px;min-height:44px}
+ .mobile-overlay{display:block;position:fixed;inset:0;background:#2b1b2555;z-index:19}
+ .sidebar .nav-link{min-height:44px}
+ .topbar{height:56px;padding:0 12px;gap:8px}
+ .topbar-role{max-width:95px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .workspace .page{padding:20px 14px 36px}
+ .shop-item{align-items:flex-start;flex-wrap:wrap}
+ button,.secondary,.primary-link,input,select{min-height:44px}
+ input[type=checkbox]{min-height:0;width:22px;height:22px}
+ .form-actions,.dialog-actions{justify-content:flex-start}
+ .dialog dl{grid-template-columns:minmax(90px,1fr) minmax(0,2fr)}
+ .failure{flex-wrap:wrap;overflow-wrap:anywhere}
+ .table-scroll{max-width:100%}
+}
