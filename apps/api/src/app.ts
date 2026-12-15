@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {z,ZodError} from 'zod';
 import {AppError,ok,snowflakeSchema,uuidSchema,idempotencyKeySchema,paginationSchema,revisionSchema,decimalSchema,guildSettingsSchema,type Actor,type Permission} from '@rabbit/contracts';
 import type {Database} from '@rabbit/database';
+import {trustedProxyIpSchema} from '@rabbit/config';
 import {CommunityService,type EvidenceRef} from '@rabbit/community';
 import {authorizeGuild,PgConfirmationStore,previewAction,confirmAction,type GuildMembership} from '@rabbit/security';
 import {renderRankCard} from '@rabbit/renderer';
@@ -41,12 +42,21 @@ export interface ApiDeps{
   evidenceKey?:EvidenceKey;
   assetMaxBytes?:number;
   sseIntervalMs?:number;
+  trustedProxyIp?:string;
+  /** Dedicated local browser fixture only. Not a runtime/environment override. */
+  testFixtureRateBudget?:true;
   registerExtra?:(app:FastifyInstance, context:{actor:(r:FastifyRequest,p?:Permission)=>Promise<Actor>,authorize:(actor:Actor,p:Permission,target?:string)=>Promise<void>})=>Promise<void>;
 }
 export async function createApi(deps:ApiDeps):Promise<FastifyInstance>{
-  const app=Fastify({logger:false,genReqId:()=>randomUUID(),bodyLimit:64*1024,requestTimeout:30000});
+  if(deps.testFixtureRateBudget){
+    const origin=new URL(deps.auth.origin);
+    if(process.env.APP_ENV!=='test'||process.env.NODE_ENV==='production'||deps.auth.secureCookies!==false||origin.protocol!=='http:'||!['127.0.0.1','localhost','[::1]'].includes(origin.hostname))throw new Error('Expanded rate budget requires isolated test fixture');
+  }
+  const proxy=deps.trustedProxyIp===undefined?undefined:trustedProxyIpSchema.parse(deps.trustedProxyIp);
+  const app=Fastify({logger:false,genReqId:()=>randomUUID(),bodyLimit:64*1024,requestTimeout:30000,
+    trustProxy:proxy===undefined?false:(address:string,hop:number)=>hop===0&&(address===proxy||address==='::ffff:'+proxy)});
   await app.register(helmet,{contentSecurityPolicy:false});
-  await app.register(rateLimit,{global:true,max:120,timeWindow:'1 minute',skipOnError:false});
+  await app.register(rateLimit,{global:true,max:deps.testFixtureRateBudget?1200:120,timeWindow:'1 minute',skipOnError:false});
   await app.register(swagger,{openapi:{info:{title:'Rabbit AI',version:'1.0.0'}}});
   app.setErrorHandler((error,request,reply)=>{
     if(error instanceof AppError){if(error.retryAfter!==undefined)reply.header('retry-after',String(error.retryAfter));return reply.code(error.statusCode).send({error:{code:error.code,message:error.message},requestId:request.id});}

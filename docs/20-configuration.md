@@ -14,6 +14,7 @@ Implement typed Zod env schema per process, fail startup on missing required val
 | DISCORD_TEST_GUILD_ID | dev bot only | test slash command registration |
 | APP_BASE_URL / CORS_ALLOWED_ORIGIN | api/web | same origin, no wildcard auth CORS |
 | API_HOST / API_PORT | api | 0.0.0.0 internal / 3000 |
+| API_TRUSTED_PROXY_IP | api | optional exact private IPv4 of dedicated immediate Caddy peer; unset ignores forwarded headers; never a CIDR, hop count or wildcard |
 | SESSION_SECRET_FILE / SESSION_TTL_SECONDS | api | secure signing/opaque session, proposed 8h |
 | AI_MASTER_KEY_FILE / AI_KEY_VERSION | API encrypt, worker decrypt | AES-256-GCM 32-byte key, rotate |
 | AI_ENABLED / AI_MOCK_BASE_URL | worker | false in prod until approved; mock dev only |

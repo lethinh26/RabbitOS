@@ -3,6 +3,11 @@ import {z} from 'zod';
 export type ProcessKind='api'|'bot'|'worker'|'migrate';
 const bool=z.enum(['true','false']).default('false').transform(x=>x==='true');
 const bounded=(fallback:number,min:number,max:number)=>z.coerce.number().int().min(min).max(max).default(fallback);
+// Only a single explicitly assigned Caddy peer, never an entire network or hop count.
+export const trustedProxyIpSchema=z.ipv4().refine(ip=>{
+  const [a,b]=ip.split('.').map(Number);
+  return a===10||a===172&&b!>=16&&b!<=31||a===192&&b===168;
+},'Expected an exact private IPv4 address');
 const schema=z.object({
   APP_ENV:z.enum(['development','test','production']).default('development'),
   NODE_ENV:z.enum(['development','test','production']).default('development'),
@@ -11,6 +16,7 @@ const schema=z.object({
   REDIS_URL:z.string().url().refine(v=>/^rediss?:\/\//.test(v),'Invalid Redis protocol').optional(),
   API_HOST:z.string().min(1).default('127.0.0.1'),
   API_PORT:bounded(3000,1,65535),
+  API_TRUSTED_PROXY_IP:trustedProxyIpSchema.optional(),
   APP_BASE_URL:z.string().url().default('http://localhost:3000'),
   CORS_ALLOWED_ORIGIN:z.string().url().optional(),
   SESSION_TTL_SECONDS:bounded(28800,60,86400),

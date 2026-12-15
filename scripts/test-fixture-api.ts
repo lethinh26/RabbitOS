@@ -29,7 +29,7 @@ const roles:RoleBroker={
 };
 const extra=aiRoutes(db);
 const evidenceKey={key:randomBytes(32),version:1};
-const app=await createApi({db,auth:{sessions,states:new PgOAuthStateStore(db),roles,origin:'http://127.0.0.1:5173',secureCookies:false},evidenceKey,checkAssignableRole:async(g,u,r)=>g===G&&u===O&&['500000000000000003','500000000000000004'].includes(r),verifyEvidence:async(_a,target,refs)=>{if(target!==T||refs.some(r=>r.channelId!==C))throw new AppError('FORBIDDEN','Synthetic scope denied');},verifyChannel:async(_a,c)=>{if(c!==C)throw new AppError('FORBIDDEN','Synthetic scope denied');},checkHierarchy:async(a,t)=>a.id===O&&t!==O,resolveRule:async(_a,r)=>{if(r!=='RULE_01')throw new AppError('CONFLICT','Rule unavailable');return 1;},setupVerifier:{async verify(){return {ready:true,blockers:[]};}},registerExtra:async(a,c)=>{
+const app=await createApi({db,testFixtureRateBudget:true,auth:{sessions,states:new PgOAuthStateStore(db),roles,origin:'http://127.0.0.1:5173',secureCookies:false},evidenceKey,checkAssignableRole:async(g,u,r)=>g===G&&u===O&&['500000000000000003','500000000000000004'].includes(r),verifyEvidence:async(_a,target,refs)=>{if(target!==T||refs.some(r=>r.channelId!==C))throw new AppError('FORBIDDEN','Synthetic scope denied');},verifyChannel:async(_a,c)=>{if(c!==C)throw new AppError('FORBIDDEN','Synthetic scope denied');},checkHierarchy:async(a,t)=>a.id===O&&t!==O,resolveRule:async(_a,r)=>{if(r!=='RULE_01')throw new AppError('CONFLICT','Rule unavailable');return 1;},setupVerifier:{async verify(){return {ready:true,blockers:[]};}},registerExtra:async(a,c)=>{
  await extra(a,c);
  a.get('/__fixture/login/:role',async(r,reply)=>{
    const role=(r.params as {role:string}).role;

@@ -15,3 +15,4 @@
 - [ADR-013: Knowledge retrieval and evaluation](ADR-013.md) — Accepted implementation decision; vector approval pending
 - [ADR-014: Release and evidence](ADR-014.md) — Accepted implementation workflow; deployment not authorized
 - [ADR-015: Restricted encrypted evidence storage](ADR-015.md) — Accepted local implementation; key custody and production retention approval pending
+- [ADR-016: Browser fixture rate budget and explicit proxy identity](ADR-016.md) — Accepted implementation decision; deployment routing verification pending

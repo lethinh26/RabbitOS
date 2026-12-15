@@ -80,6 +80,7 @@ services:
       RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
       API_HOST: 0.0.0.0
       API_PORT: "3000"
+      API_TRUSTED_PROXY_IP: 172.30.250.2
       NODE_OPTIONS: "--max-old-space-size=192"
       DATABASE_URL_FILE: /run/secrets/db_url
       REDIS_URL_FILE: /run/secrets/redis_url
@@ -89,6 +90,7 @@ services:
       AI_MASTER_KEY_FILE: /run/secrets/ai_master_key
       EVIDENCE_MASTER_KEY_FILE: /run/secrets/evidence_master_key
     secrets: [db_url, redis_url, session_secret, role_broker, discord_client_secret, ai_master_key, evidence_master_key]
+    networks: [default, edge]
     mem_limit: 300m
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -130,12 +132,20 @@ services:
     environment:
       RABBIT_DOMAIN: ${RABBIT_DOMAIN:?domain required}
     ports: ["80:80", "443:443"]
+    networks:
+      edge:
+        ipv4_address: 172.30.250.2
     volumes: [caddydata:/data, caddyconfig:/config]
     depends_on:
       api:
         condition: service_healthy
     mem_limit: 80m
     logging: *logging
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.250.0/28
 volumes:
   pgdata:
   redisdata:

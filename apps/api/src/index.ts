@@ -28,7 +28,7 @@ const app=await createApi({
     if(c.DISCORD_LIVE_ENABLED){const bot=await readRuntimeHealth(redis,'bot');if(!bot?.ready||!bot.discordEnabled||bot.release!==c.RELEASE_VERSION)return false;}
     return true;
   },releaseVersion:c.RELEASE_VERSION,
-  evidenceKey,assetMaxBytes:c.ASSET_MAX_BYTES,
+  evidenceKey,assetMaxBytes:c.ASSET_MAX_BYTES,trustedProxyIp:c.API_TRUSTED_PROXY_IP,
   registerExtra:aiRoutes(db,{masterKey:c.AI_MASTER_KEY,keyVersion:Number(c.AI_KEY_VERSION),ready:async()=>await redis.ping()==='PONG',aiEnabled:c.AI_ENABLED}),
   ...(broker?{
     verifyEvidence:async(actor,targetId,refs)=>{
