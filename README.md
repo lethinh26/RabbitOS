@@ -1,16 +1,22 @@
 # Rabbit AI / Community OS
 
-**Implementation handoff | v1.0 specification baseline | 2026-12-14**
+**Local implementation | v1.0 specification baseline | 2026-12-15**
 
-This archive is a complete documentation-first handoff for a coding agent building Rabbit AI, the successor to Rabbit Bot 2025 for Rabbit Community. The approved direction is preserved; detailed implementation choices are supplied where necessary. All source documents are Markdown, with only the standard agent metadata YAML files as exceptions. This archive is not an implemented or deployed application.
+Rabbit AI is the successor to Rabbit Bot 2025 for Rabbit Community. The original specification is preserved in commit `1705e18`. This repository now includes the TypeScript monorepo, SQL migrations, runtime services, dashboard, tests and operations tooling. It is a local development baseline; no production deployment or real Discord/provider usage is authorized or claimed. See [PROGRESS](PROGRESS.md), the [acceptance matrix](docs/implementation/traceability.md) and [remaining gates](docs/implementation/known-gaps.md).
 
 ## Start here
 
-1. Extract this archive into the intended repository root (include hidden `.agents/` directory). Read `AGENTS.md` before generating code.
+1. Read `AGENTS.md` before changing code.
 2. Read `docs/00-decisions-and-scope.md` and `docs/01-product-spec.md`.
-3. Follow `docs/17-implementation-roadmap.md` in order, starting with phase 0. Create a working task board from `templates/task.md` and `templates/progress.md`.
+3. Follow `docs/17-implementation-roadmap.md` and the existing `docs/implementation/tasks.json` board. Do not confuse implemented source with acceptance evidence.
 4. Load the relevant `.agents/skills/*/SKILL.md` for each task. These are repository-local instructions for coding agents, not a requirement to install ChatGPT skills. If the agent does not auto-discover this directory, read these files explicitly.
 5. Run tests at each increment; do not mark a feature as implemented without evidence. Production deploy is not authorized merely by this handoff.
+
+## Run locally (synthetic test environment)
+
+Use Node 26.15.0 and pnpm 11.24.0. Run `pnpm install --frozen-lockfile`, then `docker compose -f docker-compose.dev.yml up -d --wait`. The local compose exposes dedicated PostgreSQL and Redis on loopback; use only its synthetic test credentials when running integration tests. Set `APP_ENV=test`, `TEST_DATABASE_URL` and `TEST_REDIS_URL` explicitly, based on the dev compose ports. Never point these tests at an existing application database.
+
+Run `pnpm check:trace`, `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm test:security`, `pnpm test:ai:mock`, `pnpm test:integration`, `pnpm test:ai:eval`, `pnpm test:load`, and `pnpm build`. Install a supported Playwright browser and run `pnpm test:e2e` plus `pnpm exec playwright test -c apps/dashboard/playwright.config.ts` for the browser regression suite. The isolated E2E fixture launches the real API/database and dashboard using synthetic boundary data; it is never an alternative production login. See [operations](infra/README.md) for release prerequisites.
 
 ## Reading map
 

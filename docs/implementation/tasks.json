@@ -12,8 +12,11 @@
         "A-OPS-01"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "VERIFIED",
+      "evidence": [
+        "docs/implementation/evidence/foundation-2026-12-15.md"
+      ],
+      "remaining": ""
     },
     {
       "id": "P0-02",
@@ -32,8 +35,17 @@
         "A-OPS-01"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/transport.security.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "docs/implementation/evidence/foundation-2026-12-15.md",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P0-03",
@@ -50,8 +62,14 @@
         "A-OPS-03"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/implementation/evidence/foundation-2026-12-15.md",
+        "docs/implementation/evidence/integrated-2026-12-15.md",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P1-01",
@@ -70,8 +88,15 @@
         "A-SEC-08"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P1-02",
@@ -87,8 +112,15 @@
         "A-SEC-06"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/auth/auth.security.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P1-03",
@@ -105,8 +137,14 @@
         "A-OPS-03"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/security/src/security.security.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P1-04",
@@ -125,8 +163,11 @@
         "A-UI-05"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P2-01",
@@ -144,8 +185,13 @@
         "A-AI-12"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P2-02",
@@ -166,8 +212,13 @@
         "A-SEC-03"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P2-03",
@@ -187,8 +238,13 @@
         "A-SEC-09"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/ai-core/src/transport.security.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P2-04",
@@ -210,8 +266,15 @@
         "A-OPS-05"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P3-01",
@@ -227,8 +290,12 @@
         "A-COIN-02"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P3-02",
@@ -248,8 +315,13 @@
         "A-LEVEL-05"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/renderer/src/renderer.test.ts",
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P3-03",
@@ -265,8 +337,14 @@
         "A-LEVEL-06"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/renderer/src/renderer.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P3-04",
@@ -292,8 +370,13 @@
         "A-UI-03"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P4-01",
@@ -312,8 +395,15 @@
         "A-SEC-07"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/api/src/evidence.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P4-02",
@@ -333,8 +423,16 @@
         "A-SEC-02"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P4-03",
@@ -355,8 +453,15 @@
         "A-REP-05"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P4-04",
@@ -381,8 +486,15 @@
         "A-SEC-02"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/security/src/security.security.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P5-01",
@@ -399,8 +511,11 @@
         "A-AI-03"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P5-02",
@@ -420,8 +535,15 @@
         "A-AI-11"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "packages/ai-core/src/gateway.ai-mock.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P5-03",
@@ -438,8 +560,12 @@
         "A-UI-04"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P5-04",
@@ -461,8 +587,16 @@
         "A-SEC-08"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P6-01",
@@ -485,8 +619,13 @@
         "A-SEC-03"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts",
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P6-02",
@@ -505,8 +644,13 @@
         "A-MOD-08"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P6-03",
@@ -527,8 +671,16 @@
         "A-AI-08"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts",
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P6-04",
@@ -548,8 +700,14 @@
         "A-UI-03"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P7-01",
@@ -568,8 +726,13 @@
         "A-SEC-03"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P7-02",
@@ -588,8 +751,15 @@
         "A-MOD-09"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P7-03",
@@ -605,8 +775,12 @@
         "A-MOD-09"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P7-04",
@@ -629,8 +803,16 @@
         "A-SEC-05"
       ],
       "priority": "P1",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/ai-core/src/transport.security.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P8-01",
@@ -648,8 +830,14 @@
         "A-SEC-02"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P8-02",
@@ -665,8 +853,12 @@
         "A-ENG-01"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P8-03",
@@ -683,8 +875,12 @@
         "A-ENG-02"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P8-04",
@@ -706,8 +902,15 @@
         "A-LEVEL-06"
       ],
       "priority": "P2",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "packages/renderer/src/renderer.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P9-01",
@@ -725,8 +928,12 @@
         "A-JAIL-04"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P9-02",
@@ -742,8 +949,12 @@
         "A-OPS-02"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/implementation/evidence/foundation-2026-12-15.md",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P9-03",
@@ -762,8 +973,14 @@
         "A-SEC-08"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P9-04",
@@ -788,8 +1005,13 @@
         "A-UI-05"
       ],
       "priority": "P0",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/implementation/evidence/integrated-2026-12-15.md",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "See linked acceptance results and known-gaps.md; source implemented in part or full, no blanket acceptance."
     },
     {
       "id": "P10-01",
@@ -804,7 +1026,11 @@
       ],
       "priority": "P0",
       "status": "BLOCKED",
-      "evidence": []
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Owner authorization and external prerequisites required."
     },
     {
       "id": "P10-02",
@@ -824,7 +1050,12 @@
       ],
       "priority": "P0",
       "status": "BLOCKED",
-      "evidence": []
+      "evidence": [
+        "docs/implementation/evidence/integrated-2026-12-15.md",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Owner authorization and external prerequisites required."
     },
     {
       "id": "P10-03",
@@ -842,7 +1073,11 @@
       ],
       "priority": "P0",
       "status": "BLOCKED",
-      "evidence": []
+      "evidence": [
+        "docs/implementation/evidence/integrated-2026-12-15.md",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Owner authorization and external prerequisites required."
     }
   ],
   "regressions": [
@@ -850,141 +1085,769 @@
       "id": "EXT-01",
       "task": "P3-02",
       "description": "Redis restart/lease expiry and durable cooldown",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/renderer/src/renderer.test.ts",
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-02",
       "task": "P3-02",
       "description": "Manual downgrade/re-cross reward",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/renderer/src/renderer.test.ts",
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-03",
       "task": "P4-03",
       "description": "Concurrent distinct reports and reporter day cap",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-04",
       "task": "P4-03",
       "description": "Shared incident across report/manual/semantic",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-05",
       "task": "P4-02",
       "description": "Warning revoke/expiry and re-cross",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/security/src/security.security.test.ts",
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-06",
       "task": "P1-03",
       "description": "Role revoked between preview and commit",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/security/src/security.security.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-07",
       "task": "P4-04",
       "description": "SSE session revoke and guild switch",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "packages/security/src/security.security.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-08",
       "task": "P2-02",
       "description": "Context TTL and no AOF plaintext",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-09",
       "task": "P2-03",
       "description": "Provider disabled/revoked in flight",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/ai-core/src/transport.security.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-10",
       "task": "P2-04",
       "description": "Budget crash/retry/reconcile",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-11",
       "task": "P5-04",
       "description": "Deletion during inference",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts",
+        "docs/implementation/evidence/privacy-recovery.md",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-12",
       "task": "P5-01",
       "description": "Edit/delete before flush and stale response",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-13",
       "task": "P6-03",
       "description": "Guarded-auto consequence Jail",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts",
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-14",
       "task": "P9-01",
       "description": "Migration final delta/crash resume",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-15",
       "task": "P9-01",
       "description": "Cutover rollback with new writes",
       "status": "TODO",
-      "evidence": []
+      "evidence": [],
+      "remaining": "Exact cutover/lock drill not yet executed."
     },
     {
       "id": "EXT-16",
       "task": "P9-02",
       "description": "Incompatible migration rollback refusal",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "docs/implementation/evidence/foundation-2026-12-15.md",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-17",
       "task": "P9-02",
       "description": "Concurrent deployment lock",
       "status": "TODO",
-      "evidence": []
+      "evidence": [],
+      "remaining": "Exact cutover/lock drill not yet executed."
     },
     {
       "id": "EXT-18",
       "task": "P7-03",
       "description": "Feedback/holdout/approval/rollback",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-19",
       "task": "P3-04",
       "description": "Shared use case parity",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     },
     {
       "id": "EXT-20",
       "task": "P1-04",
       "description": "Page permission and failure states",
-      "status": "TODO",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Partial evidence from related acceptance; full scenario must be verified separately."
     }
-  ]
+  ],
+  "acceptanceResults": {
+    "A-AI-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Local router asserts zero model routing for 100 ordinary messages; combined Discord invocation/eligible XP workload still open."
+    },
+    "A-AI-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Fragment coalescing verified with fake clock; actual gateway request count in full chat path remains open."
+    },
+    "A-AI-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "User/thread isolation and session expiry tested; full reply-to-bot interaction remains open."
+    },
+    "A-AI-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Exact local balance intent, wallet ACL and shared rank paths covered; complete FAQ/rank/balance zero-call command parity remains open."
+    },
+    "A-AI-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Batch bounds and separate thread tested; full eight-target runtime request/response acceptance remains open."
+    },
+    "A-AI-06": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Real PG/Redis admission cap and exhausted budget tested; cross-guild fairness and all queue shedding paths still open."
+    },
+    "A-AI-07": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts"
+      ],
+      "remaining": "Bounded retry, 429/auth/format/unknown usage tested; full timeout/retry-after transport matrix open."
+    },
+    "A-AI-08": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/security/src/security.security.test.ts"
+      ],
+      "remaining": "Strict output, no write tool, typed plans and confirmation fences; admin runtime remains fail-closed."
+    },
+    "A-AI-09": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Real exact cache/single-flight/ACL/edit invalidation and canonical incident dedup; end-to-end report reuse remains to be fully exercised."
+    },
+    "A-AI-10": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Capability and format checks verified; complete live provider capabilities/probe and dashboard unsupported state open."
+    },
+    "A-AI-11": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Gateway safe failures and deterministic domain operations tested separately; full outage with bot commands open."
+    },
+    "A-AI-12": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/admission.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Durable admission/idempotency and metadata-only jobs tested; full cross-service trace and retry coverage open."
+    },
+    "A-MOD-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Independent synthetic cases and validated mock contracts; actual semantic model behavior unverified."
+    },
+    "A-MOD-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts",
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Synthetic label and consequence gate tests; actual approved provider/shadow rollout not exercised."
+    },
+    "A-MOD-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Synthetic frustration examples; actual guild rules and provider behavior need approval/eval."
+    },
+    "A-MOD-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Synthetic quotation/ambiguity cases; actual provider evaluation open."
+    },
+    "A-MOD-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Synthetic multi-category corpus; no measured actual model precision/recall."
+    },
+    "A-MOD-06": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Private/cross-guild context denial and revocation tested; live linked thread ACL/provider path open."
+    },
+    "A-MOD-07": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Deterministic flood gate suppresses XP; full prohibited-URL and mention-spam invocation acceptance open."
+    },
+    "A-MOD-08": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Output validation, stale evidence and canonical review tested; integrated deleted-message delivery race still open."
+    },
+    "A-MOD-09": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/intelligence/src/synthetic-corpus.ai-mock.test.ts"
+      ],
+      "remaining": "Mock cannot authorize guarded mode; version rollback exists; real candidate regression/shadow approval evidence open."
+    },
+    "A-MEM-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts"
+      ],
+      "remaining": "Explicit consent and preferences tested; full ambient chat invocation-counter test open."
+    },
+    "A-MEM-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Actor-bound expiring confirmation and browser flow tested; actual bot semantic candidate path open."
+    },
+    "A-MEM-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Alias/consent/delete and purge tests; exact bot command invocation/duplicate name UX open."
+    },
+    "A-MEM-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Consent revoke, stale context/AI auth and deletion fences; full in-flight runtime cancellation open."
+    },
+    "A-RAG-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts"
+      ],
+      "remaining": "Real ACL-before-FTS and publish checks; full exact-FAQ-to-public-answer invocation path open."
+    },
+    "A-RAG-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts"
+      ],
+      "remaining": "Version invalidation and vector incompatibility checks; actual incremental approved embeddings index not accepted."
+    },
+    "A-LEVEL-01": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ]
+    },
+    "A-LEVEL-02": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/renderer/src/renderer.test.ts"
+      ]
+    },
+    "A-LEVEL-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Carry math and concurrent XP duplicate protection verified; combined multilevel concurrent transaction fixture open."
+    },
+    "A-LEVEL-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Role planning and action reconciliation with synthetic Discord; live rank transition/partial API failure UI receipt open."
+    },
+    "A-LEVEL-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/intelligence.test.ts"
+      ],
+      "remaining": "Eligibility flag, duplicate and local deterministic spam checks; exhaustive bot/webhook/edit/delete/command event matrix open."
+    },
+    "A-LEVEL-06": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/renderer/src/renderer.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Real PNG, escaping, progress clamping and invalid SVG tested; full long-label/image/color visual matrix open."
+    },
+    "A-COIN-01": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ]
+    },
+    "A-COIN-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Concurrent replay, role denial and ledger balance verified; full audit reason and zero-provider-call parity open."
+    },
+    "A-REP-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Real concurrent service accept and browser accept verified; actual simultaneous Discord+web event/notification path open."
+    },
+    "A-REP-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Service stale-conflict behavior and rejects covered; Discord ephemeral stale message delivery open."
+    },
+    "A-REP-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/api/src/evidence.integration.test.ts"
+      ],
+      "remaining": "Report anonymity, cross-tenant/evidence permission and rate paths covered; complete original fixture matrix open."
+    },
+    "A-REP-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/intelligence/src/ai-extensions.integration.test.ts"
+      ],
+      "remaining": "Canonical incident/cap concurrency and cache invalidation individually covered; complete new-evidence report-cache path open."
+    },
+    "A-REP-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Outbox lease/retry and actual SSE revocation covered; live forbidden DM + list/detail reconnect acceptance open."
+    },
+    "A-REP-06": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ],
+      "remaining": "Independent reviewer overturn preserves history/reconciles state; final owner reward correction policy open."
+    },
+    "A-JAIL-01": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts"
+      ]
+    },
+    "A-JAIL-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Desired-state concurrent release and synthetic role reconciliation; live Discord restart and exact role restoration open."
+    },
+    "A-JAIL-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/security/src/security.security.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Hierarchy and confirmation safety tested; live partial Discord role failure/indefinite request workflow open."
+    },
+    "A-JAIL-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Historical warning/jail import has no new sanction/reward; active legacy jail owner review blocked."
+    },
+    "A-SEC-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/api/src/access.integration.test.ts",
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Real cross-guild HTTP/domain, job/broker and SSE access checks; full endpoint/resource enumeration matrix open."
+    },
+    "A-SEC-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/security/src/security.security.test.ts",
+        "apps/api/src/access.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "Role/hierarchy/confirmation recheck and grant changes tested; full live Discord preview/revoke/execute flow open."
+    },
+    "A-SEC-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "ACL-before-load, current checks, metadata-only broker and secret preference rejection; complete cross-service log inspection open."
+    },
+    "A-SEC-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/transport.security.test.ts"
+      ],
+      "remaining": "Local/private/mapped IP and redirect rejection tested; approved public HTTPS and DNS-rebind transport proof open."
+    },
+    "A-SEC-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/ai-core/src/transport.security.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "AES-GCM binding, masked list, replacement revocation verified; complete API/browser/log rotation inspection open."
+    },
+    "A-SEC-06": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/api/src/auth/auth.security.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Bound state/PKCE/session/CSRF/origin/cookie tests and SSE browser revoke; full live OAuth and Markdown XSS matrix open."
+    },
+    "A-SEC-07": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/security/src/security.security.test.ts",
+        "apps/api/src/evidence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ]
+    },
+    "A-SEC-08": {
+      "status": "VERIFIED",
+      "evidence": [
+        "docs/implementation/evidence/privacy-recovery.md",
+        "packages/discord/src/discord.integration.test.ts",
+        "apps/api/src/access.integration.test.ts"
+      ]
+    },
+    "A-SEC-09": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/ai-core/src/gateway.ai-mock.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ]
+    },
+    "A-UI-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Real 1440/1024/390/360 dashboard viewport/PNG and axe checks; full pages, long labels and keyboard matrix open."
+    },
+    "A-UI-02": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts",
+        "apps/api/src/access.integration.test.ts"
+      ],
+      "remaining": "Actual report accept and current SSE; complete stale-click/reconnect/receipt/list-detail workflow open."
+    },
+    "A-UI-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Route guards and selected explicit status/retry flows; exhaustive empty/loading/offline/no-provider states open."
+    },
+    "A-UI-04": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/intelligence/src/intelligence.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Immutable persona/rules versions and rollback; full slider/concurrent edit visual acceptance open."
+    },
+    "A-UI-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "apps/dashboard/e2e/regression.spec.ts"
+      ],
+      "remaining": "Selected axe/focus/mobile checks; all pages, 200% zoom and reduced motion open."
+    },
+    "A-ENG-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts"
+      ],
+      "remaining": "AFK/counting/interaction and welcome paths; full live Discord events and opt-out delivery acceptance open."
+    },
+    "A-ENG-02": {
+      "status": "VERIFIED",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "apps/dashboard/e2e/regression.spec.ts"
+      ]
+    },
+    "A-ENG-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/community/src/community.integration.test.ts",
+        "packages/discord/src/discord.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Private ticket state/ack/purge receipts; live channel ACL and approved summary path open."
+    },
+    "A-OPS-01": {
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/implementation/evidence/foundation-2026-12-15.md",
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "Local build/frozen/audit, pinned CI/release scan definition; remote CI and negative tag/image scanner gates not executed."
+    },
+    "A-OPS-02": {
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/implementation/evidence/integrated-2026-12-15.md"
+      ],
+      "remaining": "No approved VPS/domain/target resource deployment or release smoke/rollback authorization."
+    },
+    "A-OPS-03": {
+      "status": "PARTIAL",
+      "evidence": [
+        "packages/discord/src/discord.integration.test.ts",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Real outbox lease/retry, queue admission and runtime readiness; full Redis/DB/provider outage and restart matrix open."
+    },
+    "A-OPS-04": {
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/implementation/evidence/privacy-recovery.md"
+      ],
+      "remaining": "Actual small local dump/restore/tombstone replay passed; offsite encrypted backup/key custody and measured production RPO/RTO blocked."
+    },
+    "A-OPS-05": {
+      "status": "PARTIAL",
+      "evidence": [
+        "docs/implementation/evidence/integrated-2026-12-15.md",
+        "packages/ai-core/src/admission.integration.test.ts"
+      ],
+      "remaining": "Real local mixed workload and global admission tests; actual target 2 CPU/4 GiB container/service and fairness evidence open."
+    },
+    "A-MIG-01": {
+      "status": "VERIFIED",
+      "evidence": [
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ]
+    },
+    "A-MIG-02": {
+      "status": "VERIFIED",
+      "evidence": [
+        "tools/legacy-migration/legacy.integration.test.ts",
+        "docs/implementation/evidence/privacy-recovery.md"
+      ]
+    }
+  }
 }

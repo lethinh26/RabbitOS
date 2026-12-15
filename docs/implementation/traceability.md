@@ -1,6 +1,6 @@
 # Requirement traceability
 
-Generated from baseline specs and task registry by `node scripts/check-trace.mjs --write`. A mapping is not proof of acceptance.
+Generated from baseline specs and task registry by `node scripts/check-trace.mjs --write`. Acceptance status is explicit, not inferred from a mapping or a passing suite.
 
 | Requirement | Scope | Tasks |
 |---|---|---|
@@ -29,97 +29,97 @@ Generated from baseline specs and task registry by `node scripts/check-trace.mjs
 | R-23 | Admin natural-language actions | P8-01 |
 | R-24 | Realtime management inbox | P4-04 |
 
-| Acceptance ID | Original requirement | Tasks | Status/evidence |
+| Acceptance ID | Original requirement | Tasks | Status/evidence and remaining gate |
 |---|---|---|---|
-| A-AI-01 | R2,R10 | P2-02 | UNVERIFIED |
-| A-AI-02 | R1 | P5-01 | UNVERIFIED |
-| A-AI-03 | R1 | P5-01 | UNVERIFIED |
-| A-AI-04 | R2 | P2-02, P3-04, P5-02 | UNVERIFIED |
-| A-AI-05 | R3 | P6-02 | UNVERIFIED |
-| A-AI-06 | R7,R18,R19 | P2-04, P7-04 | UNVERIFIED |
-| A-AI-07 | R7 | P2-03, P2-04, P7-04 | UNVERIFIED |
-| A-AI-08 | R23 | P5-02, P6-03, P8-01 | UNVERIFIED |
-| A-AI-09 | R3,R4 | P6-02, P7-02 | UNVERIFIED |
-| A-AI-10 | R7,R18 | P2-03, P2-04, P7-04 | UNVERIFIED |
-| A-AI-11 | R1,R19 | P5-02, P6-04 | UNVERIFIED |
-| A-AI-12 | R2,R18 | P2-01, P2-04, P7-04 | UNVERIFIED |
-| A-MOD-01 | R3 | P6-01 | UNVERIFIED |
-| A-MOD-02 | R3 | P6-01, P6-03 | UNVERIFIED |
-| A-MOD-03 | R3 | P6-01 | UNVERIFIED |
-| A-MOD-04 | R3 | P6-01 | UNVERIFIED |
-| A-MOD-05 | R3 | P6-01 | UNVERIFIED |
-| A-MOD-06 | R3,R4 | P6-01 | UNVERIFIED |
-| A-MOD-07 | R3 | P2-02, P6-01 | UNVERIFIED |
-| A-MOD-08 | R3,R19 | P2-02, P6-02, P6-03 | UNVERIFIED |
-| A-MOD-09 | R8 | P6-03, P7-02, P7-03 | UNVERIFIED |
-| A-MEM-01 | R5,R21 | P5-04 | UNVERIFIED |
-| A-MEM-02 | R5 | P5-04 | UNVERIFIED |
-| A-MEM-03 | R5 | P5-04 | UNVERIFIED |
-| A-MEM-04 | R21 | P5-04 | UNVERIFIED |
-| A-RAG-01 | R6,R21 | P7-01 | UNVERIFIED |
-| A-RAG-02 | R6 | P7-01 | UNVERIFIED |
-| A-LEVEL-01 | R10 | P3-02 | UNVERIFIED |
-| A-LEVEL-02 | R10,R12 | P3-02 | UNVERIFIED |
-| A-LEVEL-03 | R10,R12 | P3-02 | UNVERIFIED |
-| A-LEVEL-04 | R11 | P3-03 | UNVERIFIED |
-| A-LEVEL-05 | R10 | P3-02 | UNVERIFIED |
-| A-LEVEL-06 | R11,R17 | P3-03, P8-04 | UNVERIFIED |
-| A-COIN-01 | R12 | P3-01, P3-04 | UNVERIFIED |
-| A-COIN-02 | R12 | P3-01, P3-04 | UNVERIFIED |
-| A-REP-01 | R13,R15 | P4-03 | UNVERIFIED |
-| A-REP-02 | R13 | P4-03 | UNVERIFIED |
-| A-REP-03 | R13,R21 | P4-01 | UNVERIFIED |
-| A-REP-04 | R13 | P4-01, P4-03 | UNVERIFIED |
-| A-REP-05 | R13,R24 | P4-03, P4-04 | UNVERIFIED |
-| A-REP-06 | R13 | P4-04 | UNVERIFIED |
-| A-JAIL-01 | R14 | P4-02 | UNVERIFIED |
-| A-JAIL-02 | R14 | P4-02 | UNVERIFIED |
-| A-JAIL-03 | R14 | P4-02 | UNVERIFIED |
-| A-JAIL-04 | R14,R22 | P4-02, P9-01 | UNVERIFIED |
-| A-SEC-01 | R16 | P0-02, P1-01, P1-02, P4-04 | UNVERIFIED |
-| A-SEC-02 | R16,R23 | P1-01, P1-03, P4-02, P4-04, P8-01 | UNVERIFIED |
-| A-SEC-03 | R4,R21 | P2-02, P6-01, P7-01 | UNVERIFIED |
-| A-SEC-04 | R7,R21 | P2-03 | UNVERIFIED |
-| A-SEC-05 | R7,R21 | P0-02, P2-03, P7-04 | UNVERIFIED |
-| A-SEC-06 | R16 | P1-02 | UNVERIFIED |
-| A-SEC-07 | R13,R21 | P4-01 | UNVERIFIED |
-| A-SEC-08 | R21 | P1-01, P5-04, P9-03 | UNVERIFIED |
-| A-SEC-09 | R21 | P2-03, P10-01 | UNVERIFIED |
-| A-UI-01 | R17 | P1-04, P3-04 | UNVERIFIED |
-| A-UI-02 | R17,R24 | P4-04, P6-04 | UNVERIFIED |
-| A-UI-03 | R17 | P1-04, P3-04, P6-04, P7-04 | UNVERIFIED |
-| A-UI-04 | R6,R17 | P5-03, P7-02 | UNVERIFIED |
-| A-UI-05 | R17 | P1-04, P9-04 | UNVERIFIED |
-| A-ENG-01 | R9 | P8-02 | UNVERIFIED |
-| A-ENG-02 | R9,R12 | P8-03, P8-04 | UNVERIFIED |
-| A-ENG-03 | R9,R21 | P8-04 | UNVERIFIED |
-| A-OPS-01 | R20 | P0-01, P0-02, P0-03, P9-02 | UNVERIFIED |
-| A-OPS-02 | R20 | P9-02, P10-02, P10-03 | UNVERIFIED |
-| A-OPS-03 | R19,R20 | P0-03, P1-03, P2-01, P9-03, P10-02 | UNVERIFIED |
-| A-OPS-04 | R20,R21 | P9-03, P10-03 | UNVERIFIED |
-| A-OPS-05 | R2,R19 | P2-04, P9-04 | UNVERIFIED |
-| A-MIG-01 | R22 | P9-01 | UNVERIFIED |
-| A-MIG-02 | R22 | P9-01 | UNVERIFIED |
+| A-AI-01 | R2,R10 | P2-02 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Local router asserts zero model routing for 100 ordinary messages; combined Discord invocation/eligible XP workload still open. |
+| A-AI-02 | R1 | P5-01 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Fragment coalescing verified with fake clock; actual gateway request count in full chat path remains open. |
+| A-AI-03 | R1 | P5-01 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); User/thread isolation and session expiry tested; full reply-to-bot interaction remains open. |
+| A-AI-04 | R2 | P2-02, P3-04, P5-02 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Exact local balance intent, wallet ACL and shared rank paths covered; complete FAQ/rank/balance zero-call command parity remains open. |
+| A-AI-05 | R3 | P6-02 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Batch bounds and separate thread tested; full eight-target runtime request/response acceptance remains open. |
+| A-AI-06 | R7,R18,R19 | P2-04, P7-04 | PARTIAL; [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); Real PG/Redis admission cap and exhausted budget tested; cross-guild fairness and all queue shedding paths still open. |
+| A-AI-07 | R7 | P2-03, P2-04, P7-04 | PARTIAL; [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); Bounded retry, 429/auth/format/unknown usage tested; full timeout/retry-after transport matrix open. |
+| A-AI-08 | R23 | P5-02, P6-03, P8-01 | PARTIAL; [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); Strict output, no write tool, typed plans and confirmation fences; admin runtime remains fail-closed. |
+| A-AI-09 | R3,R4 | P6-02, P7-02 | PARTIAL; [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Real exact cache/single-flight/ACL/edit invalidation and canonical incident dedup; end-to-end report reuse remains to be fully exercised. |
+| A-AI-10 | R7,R18 | P2-03, P2-04, P7-04 | PARTIAL; [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); Capability and format checks verified; complete live provider capabilities/probe and dashboard unsupported state open. |
+| A-AI-11 | R1,R19 | P5-02, P6-04 | PARTIAL; [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Gateway safe failures and deterministic domain operations tested separately; full outage with bot commands open. |
+| A-AI-12 | R2,R18 | P2-01, P2-04, P7-04 | PARTIAL; [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Durable admission/idempotency and metadata-only jobs tested; full cross-service trace and retry coverage open. |
+| A-MOD-01 | R3 | P6-01 | PARTIAL; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Independent synthetic cases and validated mock contracts; actual semantic model behavior unverified. |
+| A-MOD-02 | R3 | P6-01, P6-03 | PARTIAL; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Synthetic label and consequence gate tests; actual approved provider/shadow rollout not exercised. |
+| A-MOD-03 | R3 | P6-01 | PARTIAL; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Synthetic frustration examples; actual guild rules and provider behavior need approval/eval. |
+| A-MOD-04 | R3 | P6-01 | PARTIAL; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Synthetic quotation/ambiguity cases; actual provider evaluation open. |
+| A-MOD-05 | R3 | P6-01 | PARTIAL; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Synthetic multi-category corpus; no measured actual model precision/recall. |
+| A-MOD-06 | R3,R4 | P6-01 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Private/cross-guild context denial and revocation tested; live linked thread ACL/provider path open. |
+| A-MOD-07 | R3 | P2-02, P6-01 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Deterministic flood gate suppresses XP; full prohibited-URL and mention-spam invocation acceptance open. |
+| A-MOD-08 | R3,R19 | P2-02, P6-02, P6-03 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Output validation, stale evidence and canonical review tested; integrated deleted-message delivery race still open. |
+| A-MOD-09 | R8 | P6-03, P7-02, P7-03 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Mock cannot authorize guarded mode; version rollback exists; real candidate regression/shadow approval evidence open. |
+| A-MEM-01 | R5,R21 | P5-04 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); Explicit consent and preferences tested; full ambient chat invocation-counter test open. |
+| A-MEM-02 | R5 | P5-04 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Actor-bound expiring confirmation and browser flow tested; actual bot semantic candidate path open. |
+| A-MEM-03 | R5 | P5-04 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Alias/consent/delete and purge tests; exact bot command invocation/duplicate name UX open. |
+| A-MEM-04 | R21 | P5-04 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Consent revoke, stale context/AI auth and deletion fences; full in-flight runtime cancellation open. |
+| A-RAG-01 | R6,R21 | P7-01 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); Real ACL-before-FTS and publish checks; full exact-FAQ-to-public-answer invocation path open. |
+| A-RAG-02 | R6 | P7-01 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); Version invalidation and vector incompatibility checks; actual incremental approved embeddings index not accepted. |
+| A-LEVEL-01 | R10 | P3-02 | VERIFIED; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts) |
+| A-LEVEL-02 | R10,R12 | P3-02 | VERIFIED; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`renderer.test.ts`](../../packages/renderer/src/renderer.test.ts) |
+| A-LEVEL-03 | R10,R12 | P3-02 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Carry math and concurrent XP duplicate protection verified; combined multilevel concurrent transaction fixture open. |
+| A-LEVEL-04 | R11 | P3-03 | PARTIAL; [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Role planning and action reconciliation with synthetic Discord; live rank transition/partial API failure UI receipt open. |
+| A-LEVEL-05 | R10 | P3-02 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Eligibility flag, duplicate and local deterministic spam checks; exhaustive bot/webhook/edit/delete/command event matrix open. |
+| A-LEVEL-06 | R11,R17 | P3-03, P8-04 | PARTIAL; [`renderer.test.ts`](../../packages/renderer/src/renderer.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Real PNG, escaping, progress clamping and invalid SVG tested; full long-label/image/color visual matrix open. |
+| A-COIN-01 | R12 | P3-01, P3-04 | VERIFIED; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts) |
+| A-COIN-02 | R12 | P3-01, P3-04 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Concurrent replay, role denial and ledger balance verified; full audit reason and zero-provider-call parity open. |
+| A-REP-01 | R13,R15 | P4-03 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Real concurrent service accept and browser accept verified; actual simultaneous Discord+web event/notification path open. |
+| A-REP-02 | R13 | P4-03 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Service stale-conflict behavior and rejects covered; Discord ephemeral stale message delivery open. |
+| A-REP-03 | R13,R21 | P4-01 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`evidence.integration.test.ts`](../../apps/api/src/evidence.integration.test.ts); Report anonymity, cross-tenant/evidence permission and rate paths covered; complete original fixture matrix open. |
+| A-REP-04 | R13 | P4-01, P4-03 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); Canonical incident/cap concurrency and cache invalidation individually covered; complete new-evidence report-cache path open. |
+| A-REP-05 | R13,R24 | P4-03, P4-04 | PARTIAL; [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Outbox lease/retry and actual SSE revocation covered; live forbidden DM + list/detail reconnect acceptance open. |
+| A-REP-06 | R13 | P4-04 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); Independent reviewer overturn preserves history/reconciles state; final owner reward correction policy open. |
+| A-JAIL-01 | R14 | P4-02 | VERIFIED; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts) |
+| A-JAIL-02 | R14 | P4-02 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Desired-state concurrent release and synthetic role reconciliation; live Discord restart and exact role restoration open. |
+| A-JAIL-03 | R14 | P4-02 | PARTIAL; [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Hierarchy and confirmation safety tested; live partial Discord role failure/indefinite request workflow open. |
+| A-JAIL-04 | R14,R22 | P4-02, P9-01 | PARTIAL; [`legacy.integration.test.ts`](../../tools/legacy-migration/legacy.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Historical warning/jail import has no new sanction/reward; active legacy jail owner review blocked. |
+| A-SEC-01 | R16 | P0-02, P1-01, P1-02, P4-04 | PARTIAL; [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Real cross-guild HTTP/domain, job/broker and SSE access checks; full endpoint/resource enumeration matrix open. |
+| A-SEC-02 | R16,R23 | P1-01, P1-03, P4-02, P4-04, P8-01 | PARTIAL; [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Role/hierarchy/confirmation recheck and grant changes tested; full live Discord preview/revoke/execute flow open. |
+| A-SEC-03 | R4,R21 | P2-02, P6-01, P7-01 | PARTIAL; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); ACL-before-load, current checks, metadata-only broker and secret preference rejection; complete cross-service log inspection open. |
+| A-SEC-04 | R7,R21 | P2-03 | PARTIAL; [`transport.security.test.ts`](../../packages/ai-core/src/transport.security.test.ts); Local/private/mapped IP and redirect rejection tested; approved public HTTPS and DNS-rebind transport proof open. |
+| A-SEC-05 | R7,R21 | P0-02, P2-03, P7-04 | PARTIAL; [`transport.security.test.ts`](../../packages/ai-core/src/transport.security.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); AES-GCM binding, masked list, replacement revocation verified; complete API/browser/log rotation inspection open. |
+| A-SEC-06 | R16 | P1-02 | PARTIAL; [`auth.security.test.ts`](../../apps/api/src/auth/auth.security.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Bound state/PKCE/session/CSRF/origin/cookie tests and SSE browser revoke; full live OAuth and Markdown XSS matrix open. |
+| A-SEC-07 | R13,R21 | P4-01 | VERIFIED; [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); [`evidence.integration.test.ts`](../../apps/api/src/evidence.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts) |
+| A-SEC-08 | R21 | P1-01, P5-04, P9-03 | VERIFIED; [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts) |
+| A-SEC-09 | R21 | P2-03, P10-01 | VERIFIED; [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts) |
+| A-UI-01 | R17 | P1-04, P3-04 | PARTIAL; [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Real 1440/1024/390/360 dashboard viewport/PNG and axe checks; full pages, long labels and keyboard matrix open. |
+| A-UI-02 | R17,R24 | P4-04, P6-04 | PARTIAL; [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Actual report accept and current SSE; complete stale-click/reconnect/receipt/list-detail workflow open. |
+| A-UI-03 | R17 | P1-04, P3-04, P6-04, P7-04 | PARTIAL; [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Route guards and selected explicit status/retry flows; exhaustive empty/loading/offline/no-provider states open. |
+| A-UI-04 | R6,R17 | P5-03, P7-02 | PARTIAL; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Immutable persona/rules versions and rollback; full slider/concurrent edit visual acceptance open. |
+| A-UI-05 | R17 | P1-04, P9-04 | PARTIAL; [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Selected axe/focus/mobile checks; all pages, 200% zoom and reduced motion open. |
+| A-ENG-01 | R9 | P8-02 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); AFK/counting/interaction and welcome paths; full live Discord events and opt-out delivery acceptance open. |
+| A-ENG-02 | R9,R12 | P8-03, P8-04 | VERIFIED; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts) |
+| A-ENG-03 | R9,R21 | P8-04 | PARTIAL; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Private ticket state/ack/purge receipts; live channel ACL and approved summary path open. |
+| A-OPS-01 | R20 | P0-01, P0-02, P0-03, P9-02 | PARTIAL; [`foundation-2026-12-15.md`](../../docs/implementation/evidence/foundation-2026-12-15.md); [`integrated-2026-12-15.md`](../../docs/implementation/evidence/integrated-2026-12-15.md); Local build/frozen/audit, pinned CI/release scan definition; remote CI and negative tag/image scanner gates not executed. |
+| A-OPS-02 | R20 | P9-02, P10-02, P10-03 | BLOCKED; [`integrated-2026-12-15.md`](../../docs/implementation/evidence/integrated-2026-12-15.md); No approved VPS/domain/target resource deployment or release smoke/rollback authorization. |
+| A-OPS-03 | R19,R20 | P0-03, P1-03, P2-01, P9-03, P10-02 | PARTIAL; [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); Real outbox lease/retry, queue admission and runtime readiness; full Redis/DB/provider outage and restart matrix open. |
+| A-OPS-04 | R20,R21 | P9-03, P10-03 | BLOCKED; [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Actual small local dump/restore/tombstone replay passed; offsite encrypted backup/key custody and measured production RPO/RTO blocked. |
+| A-OPS-05 | R2,R19 | P2-04, P9-04 | PARTIAL; [`integrated-2026-12-15.md`](../../docs/implementation/evidence/integrated-2026-12-15.md); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); Real local mixed workload and global admission tests; actual target 2 CPU/4 GiB container/service and fairness evidence open. |
+| A-MIG-01 | R22 | P9-01 | VERIFIED; [`legacy.integration.test.ts`](../../tools/legacy-migration/legacy.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md) |
+| A-MIG-02 | R22 | P9-01 | VERIFIED; [`legacy.integration.test.ts`](../../tools/legacy-migration/legacy.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md) |
 
-| Regression | Task | Scenario | Status |
+| Regression | Task | Scenario | Status/evidence and remaining gate |
 |---|---|---|---|
-| EXT-01 | P3-02 | Redis restart/lease expiry and durable cooldown | TODO |
-| EXT-02 | P3-02 | Manual downgrade/re-cross reward | TODO |
-| EXT-03 | P4-03 | Concurrent distinct reports and reporter day cap | TODO |
-| EXT-04 | P4-03 | Shared incident across report/manual/semantic | TODO |
-| EXT-05 | P4-02 | Warning revoke/expiry and re-cross | TODO |
-| EXT-06 | P1-03 | Role revoked between preview and commit | TODO |
-| EXT-07 | P4-04 | SSE session revoke and guild switch | TODO |
-| EXT-08 | P2-02 | Context TTL and no AOF plaintext | TODO |
-| EXT-09 | P2-03 | Provider disabled/revoked in flight | TODO |
-| EXT-10 | P2-04 | Budget crash/retry/reconcile | TODO |
-| EXT-11 | P5-04 | Deletion during inference | TODO |
-| EXT-12 | P5-01 | Edit/delete before flush and stale response | TODO |
-| EXT-13 | P6-03 | Guarded-auto consequence Jail | TODO |
-| EXT-14 | P9-01 | Migration final delta/crash resume | TODO |
-| EXT-15 | P9-01 | Cutover rollback with new writes | TODO |
-| EXT-16 | P9-02 | Incompatible migration rollback refusal | TODO |
-| EXT-17 | P9-02 | Concurrent deployment lock | TODO |
-| EXT-18 | P7-03 | Feedback/holdout/approval/rollback | TODO |
-| EXT-19 | P3-04 | Shared use case parity | TODO |
-| EXT-20 | P1-04 | Page permission and failure states | TODO |
+| EXT-01 | P3-02 | Redis restart/lease expiry and durable cooldown | IN_PROGRESS; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`renderer.test.ts`](../../packages/renderer/src/renderer.test.ts); [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-02 | P3-02 | Manual downgrade/re-cross reward | IN_PROGRESS; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`renderer.test.ts`](../../packages/renderer/src/renderer.test.ts); [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-03 | P4-03 | Concurrent distinct reports and reporter day cap | IN_PROGRESS; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-04 | P4-03 | Shared incident across report/manual/semantic | IN_PROGRESS; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-05 | P4-02 | Warning revoke/expiry and re-cross | IN_PROGRESS; [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); [`legacy.integration.test.ts`](../../tools/legacy-migration/legacy.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-06 | P1-03 | Role revoked between preview and commit | IN_PROGRESS; [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-07 | P4-04 | SSE session revoke and guild switch | IN_PROGRESS; [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-08 | P2-02 | Context TTL and no AOF plaintext | IN_PROGRESS; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-09 | P2-03 | Provider disabled/revoked in flight | IN_PROGRESS; [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); [`transport.security.test.ts`](../../packages/ai-core/src/transport.security.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-10 | P2-04 | Budget crash/retry/reconcile | IN_PROGRESS; [`admission.integration.test.ts`](../../packages/ai-core/src/admission.integration.test.ts); [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`integrated-2026-12-15.md`](../../docs/implementation/evidence/integrated-2026-12-15.md); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-11 | P5-04 | Deletion during inference | IN_PROGRESS; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); [`gateway.ai-mock.test.ts`](../../packages/ai-core/src/gateway.ai-mock.test.ts); [`discord.integration.test.ts`](../../packages/discord/src/discord.integration.test.ts); [`access.integration.test.ts`](../../apps/api/src/access.integration.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-12 | P5-01 | Edit/delete before flush and stale response | IN_PROGRESS; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-13 | P6-03 | Guarded-auto consequence Jail | IN_PROGRESS; [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`ai-extensions.integration.test.ts`](../../packages/intelligence/src/ai-extensions.integration.test.ts); [`security.security.test.ts`](../../packages/security/src/security.security.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-14 | P9-01 | Migration final delta/crash resume | IN_PROGRESS; [`legacy.integration.test.ts`](../../tools/legacy-migration/legacy.integration.test.ts); [`privacy-recovery.md`](../../docs/implementation/evidence/privacy-recovery.md); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-15 | P9-01 | Cutover rollback with new writes | TODO; Exact cutover/lock drill not yet executed. |
+| EXT-16 | P9-02 | Incompatible migration rollback refusal | IN_PROGRESS; [`foundation-2026-12-15.md`](../../docs/implementation/evidence/foundation-2026-12-15.md); [`integrated-2026-12-15.md`](../../docs/implementation/evidence/integrated-2026-12-15.md); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-17 | P9-02 | Concurrent deployment lock | TODO; Exact cutover/lock drill not yet executed. |
+| EXT-18 | P7-03 | Feedback/holdout/approval/rollback | IN_PROGRESS; [`intelligence.integration.test.ts`](../../packages/intelligence/src/intelligence.integration.test.ts); [`synthetic-corpus.ai-mock.test.ts`](../../packages/intelligence/src/synthetic-corpus.ai-mock.test.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-19 | P3-04 | Shared use case parity | IN_PROGRESS; [`intelligence.test.ts`](../../packages/intelligence/src/intelligence.test.ts); [`community.integration.test.ts`](../../packages/community/src/community.integration.test.ts); [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Partial evidence from related acceptance; full scenario must be verified separately. |
+| EXT-20 | P1-04 | Page permission and failure states | IN_PROGRESS; [`regression.spec.ts`](../../apps/dashboard/e2e/regression.spec.ts); Partial evidence from related acceptance; full scenario must be verified separately. |

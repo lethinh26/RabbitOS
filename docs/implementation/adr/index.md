@@ -14,3 +14,4 @@
 - [ADR-012: Migration stable identity](ADR-012.md) — Accepted invariant; real export pending
 - [ADR-013: Knowledge retrieval and evaluation](ADR-013.md) — Accepted implementation decision; vector approval pending
 - [ADR-014: Release and evidence](ADR-014.md) — Accepted implementation workflow; deployment not authorized
+- [ADR-015: Restricted encrypted evidence storage](ADR-015.md) — Accepted local implementation; key custody and production retention approval pending
