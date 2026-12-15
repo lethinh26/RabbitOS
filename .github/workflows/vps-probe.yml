@@ -1,0 +1,29 @@
+name: VPS preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rabbit-vps
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify SSH identity and inspect deployment target
+        shell: bash
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_WORKDIR: ${{ secrets.VPS_WORKDIR }}
+          VPS_FINGERPRINT: ${{ secrets.VPS_FINGERPRINT }}
+        run: |
+          source infra/ci/connect.sh
+          rabbit_ssh "bash -s -- '$VPS_WORKDIR'" < infra/ci/inspect-vps.sh
