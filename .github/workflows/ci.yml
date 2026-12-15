@@ -38,6 +38,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:trace
+      - name: Validate deployment shell contracts
+        run: |
+          for script in infra/*.sh infra/ci/*.sh; do bash -n "$script"; done
+          bash infra/ci/test-ssh-pin.sh
+          bash infra/test-staging-manifest.sh
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test:unit

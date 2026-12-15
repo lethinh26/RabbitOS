@@ -1,0 +1,169 @@
+# Standalone, owner-gated isolated staging. Never combine with production compose.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+x-app: &app
+  image: ${RABBIT_APP_IMAGE:?immutable application image required}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [private]
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  stop_grace_period: 30s
+  logging: *logging
+x-env: &env
+  APP_ENV: production
+  NODE_ENV: production
+  RELEASE_VERSION: ${RELEASE_VERSION:?exact release required}
+  APP_BASE_URL: https://localhost:18443
+  CORS_ALLOWED_ORIGIN: https://localhost:18443
+  ALLOW_TEST_AUTH: "false"
+  DISCORD_LIVE_ENABLED: "false"
+  DISCORD_MESSAGE_CONTENT_ENABLED: "false"
+  DISCORD_GUILD_MEMBERS_ENABLED: "false"
+  AI_ENABLED: "false"
+  AI_DEFAULT_DAY_BUDGET_MICRO_USD: "0"
+  LOG_LEVEL: info
+services:
+  db:
+    image: postgres@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rabbit
+      POSTGRES_USER: rabbit_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - type: bind
+        source: ${RABBIT_STAGING_SECRETS:?dedicated secret directory required}/10-bootstrap.sql
+        target: /docker-entrypoint-initdb.d/10-bootstrap.sql
+        read_only: true
+    command: ["postgres","-c","shared_buffers=128MB","-c","work_mem=4MB","-c","max_connections=40","-c","log_min_error_statement=panic"]
+    networks: [private]
+    mem_limit: 500m
+    logging: *logging
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U rabbit_bootstrap -d rabbit"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    restart: unless-stopped
+    command: [redis-server, /run/secrets/redis_config]
+    secrets: [redis_config, redis_password]
+    volumes: [redisdata:/data]
+    networks: [private]
+    mem_limit: 200m
+    logging: *logging
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$(cat /run/secrets/redis_password)" redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *app
+    restart: "no"
+    profiles: [migration]
+    command: [node, dist/packages/database/src/migrate.js]
+    environment:
+      <<: *env
+      DATABASE_URL_FILE: /run/secrets/migrate_url
+    secrets: [migrate_url]
+    mem_limit: 300m
+  api:
+    <<: *app
+    command: [node, dist/apps/api/src/index.js]
+    environment:
+      <<: *env
+      API_HOST: 0.0.0.0
+      API_PORT: "3000"
+      NODE_OPTIONS: "--max-old-space-size=192"
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      SESSION_SECRET_FILE: /run/secrets/session_secret
+      EVIDENCE_MASTER_KEY_FILE: /run/secrets/evidence_master_key
+    secrets: [db_url, redis_url, session_secret, evidence_master_key]
+    mem_limit: 300m
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+  bot:
+    <<: *app
+    command: [node, dist/apps/bot/src/index.js]
+    environment:
+      <<: *env
+      NODE_OPTIONS: "--max-old-space-size=224"
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      BOT_WORKER_SECRET_FILE: /run/secrets/bot_worker
+    secrets: [db_url, redis_url, bot_worker]
+    mem_limit: 350m
+  worker:
+    <<: *app
+    command: [node, dist/apps/worker/src/index.js]
+    environment:
+      <<: *env
+      NODE_OPTIONS: "--max-old-space-size=384"
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      BOT_WORKER_SECRET_FILE: /run/secrets/bot_worker
+    secrets: [db_url, redis_url, bot_worker]
+    mem_limit: 600m
+  web:
+    image: ${RABBIT_WEB_IMAGE:?immutable web image required}
+    restart: unless-stopped
+    environment:
+      RABBIT_DOMAIN: localhost
+    ports:
+      - "127.0.0.1:18443:443"
+    volumes: [caddydata:/data, caddyconfig:/config]
+    networks: [private, loopback_ingress]
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 80m
+    logging: *logging
+networks:
+  private:
+    internal: true
+  # Only the static proxy joins this ingress network, so DB/Redis/app
+  # containers have no external route and no direct published port.
+  loopback_ingress: {}
+volumes:
+  pgdata:
+  redisdata:
+  caddydata:
+  caddyconfig:
+secrets:
+  db_password:
+    file: ${RABBIT_STAGING_SECRETS}/db_password
+  db_url:
+    file: ${RABBIT_STAGING_SECRETS}/db_url
+  migrate_url:
+    file: ${RABBIT_STAGING_SECRETS}/migrate_url
+  redis_password:
+    file: ${RABBIT_STAGING_SECRETS}/redis_password
+  redis_url:
+    file: ${RABBIT_STAGING_SECRETS}/redis_url
+  redis_config:
+    file: ${RABBIT_STAGING_SECRETS}/redis_config
+  session_secret:
+    file: ${RABBIT_STAGING_SECRETS}/session_secret
+  bot_worker:
+    file: ${RABBIT_STAGING_SECRETS}/bot_worker
+  evidence_master_key:
+    file: ${RABBIT_STAGING_SECRETS}/evidence_master_key

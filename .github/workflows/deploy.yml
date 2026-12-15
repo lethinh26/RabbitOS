@@ -1,0 +1,54 @@
+name: Deploy VPS staging
+on:
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: Successful Release images workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  packages: read
+concurrency:
+  group: rabbit-vps
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tested immutable release and prepare bundle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+        run: bash infra/ci/verify-release.sh
+      - name: Deploy over pinned SSH and check staging readiness
+        shell: bash
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_WORKDIR: ${{ secrets.VPS_WORKDIR }}
+          VPS_FINGERPRINT: ${{ secrets.VPS_FINGERPRINT }}
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          source infra/ci/connect.sh
+          [[ "$GITHUB_ACTOR" =~ ^[A-Za-z0-9][A-Za-z0-9-]*(\[bot\])?$ ]]
+          bundle="$RUNNER_TEMP/rabbit-deploy-bundle"
+          trap 'rm -rf -- "$ssh_dir" "$bundle"' EXIT
+          printf '%s\n' "$REGISTRY_TOKEN" > "$bundle/registry-token"
+          unset REGISTRY_TOKEN
+          # The bundle contains only verified release files and an ephemeral registry token.
+          # Remote temporary directory is removed even on deployment failure.
+          remote="set -eu; umask 077; dir=\$(mktemp -d /tmp/rabbit-cd.XXXXXXXX); trap 'rm -rf -- \"\$dir\"' EXIT; tar -xf - -C \"\$dir\"; bash \"\$dir/infra/ci/remote-staging.sh\" \"\$dir\" '$VPS_WORKDIR' '$GITHUB_ACTOR'"
+          tar -C "$bundle" -cf - . | rabbit_ssh "$remote"
+          echo "Staging deployment smoke passed for $RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"

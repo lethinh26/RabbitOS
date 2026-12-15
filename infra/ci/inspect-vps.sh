@@ -17,6 +17,7 @@ for cmd in docker curl openssl flock age sha256sum ss; do
 done
 if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
   echo 'Docker daemon access: yes'
+  docker version --format 'Docker server: {{.Server.Version}}'
   docker compose version --short
   for project in rabbit-ai rabbit-ai-preview; do
     count=$(docker ps -aq --filter "label=com.docker.compose.project=$project" | wc -l)
