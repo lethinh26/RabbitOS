@@ -1,0 +1,64 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+        env:
+          POSTGRES_DB: rabbit_test
+          POSTGRES_USER: rabbit
+          POSTGRES_PASSWORD: rabbit_local_test_only
+        ports: [5432:5432]
+        options: --health-cmd "pg_isready -U rabbit -d rabbit_test" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+        ports: [6379:6379]
+    env:
+      TEST_DATABASE_URL: postgresql://rabbit:rabbit_local_test_only@127.0.0.1:5432/rabbit_test
+      TEST_REDIS_URL: redis://127.0.0.1:6379
+      APP_ENV: test
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:trace
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:unit
+      - run: pnpm test:integration
+      - run: pnpm test:security
+      - run: pnpm test:ai:mock
+      - run: pnpm test:ai:eval
+      - run: pnpm test:load
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm exec playwright test -c apps/dashboard/playwright.config.ts
+      - run: pnpm build
+      - run: pnpm audit --audit-level high
+      - name: Scan committed source for secrets
+        run: |
+          mkdir -p "$RUNNER_TEMP/rabbit-source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/rabbit-source"
+          docker run --rm -v "$RUNNER_TEMP/rabbit-source:/src:ro" aquasec/trivy@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c fs --scanners secret --exit-code 1 /src
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: browser-test-evidence
+          path: test-results
+          if-no-files-found: ignore

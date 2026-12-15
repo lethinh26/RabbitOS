@@ -1,0 +1,168 @@
+name: rabbit-ai
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+x-app: &app
+  image: ${RABBIT_APP_IMAGE:?immutable app digest required}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  env_file: ${RABBIT_RUNTIME_ENV:?runtime env file required}
+  environment:
+    APP_ENV: production
+    NODE_ENV: production
+    RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
+    DATABASE_URL_FILE: /run/secrets/db_url
+    REDIS_URL_FILE: /run/secrets/redis_url
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  stop_grace_period: 30s
+  logging: *logging
+services:
+  db:
+    image: postgres@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rabbit
+      POSTGRES_USER: rabbit
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    command: ["postgres","-c","shared_buffers=256MB","-c","work_mem=4MB","-c","max_connections=50"]
+    mem_limit: 650m
+    logging: *logging
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U rabbit -d rabbit"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  redis:
+    image: redis@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    restart: unless-stopped
+    command: [redis-server, /run/secrets/redis_config]
+    secrets: [redis_config]
+    volumes: [redisdata:/data]
+    mem_limit: 300m
+    logging: *logging
+    healthcheck:
+      test: [CMD-SHELL, "redis-cli ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+  migrate:
+    <<: *app
+    restart: "no"
+    profiles: [migration]
+    command: [node, dist/packages/database/src/migrate.js]
+    environment:
+      APP_ENV: production
+      NODE_ENV: production
+      RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
+      DATABASE_URL_FILE: /run/secrets/migrate_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+    secrets: [migrate_url, redis_url]
+    mem_limit: 300m
+  api:
+    <<: *app
+    command: [node, dist/apps/api/src/index.js]
+    environment:
+      APP_ENV: production
+      NODE_ENV: production
+      RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
+      API_HOST: 0.0.0.0
+      API_PORT: "3000"
+      NODE_OPTIONS: "--max-old-space-size=192"
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      SESSION_SECRET_FILE: /run/secrets/session_secret
+      ROLE_BROKER_SECRET_FILE: /run/secrets/role_broker
+      DISCORD_CLIENT_SECRET_FILE: /run/secrets/discord_client_secret
+      AI_MASTER_KEY_FILE: /run/secrets/ai_master_key
+      EVIDENCE_MASTER_KEY_FILE: /run/secrets/evidence_master_key
+    secrets: [db_url, redis_url, session_secret, role_broker, discord_client_secret, ai_master_key, evidence_master_key]
+    mem_limit: 300m
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  bot:
+    <<: *app
+    command: [node, dist/apps/bot/src/index.js]
+    environment:
+      APP_ENV: production
+      NODE_ENV: production
+      RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      ROLE_BROKER_SECRET_FILE: /run/secrets/role_broker
+      BOT_WORKER_SECRET_FILE: /run/secrets/bot_worker
+      DISCORD_BOT_TOKEN_FILE: /run/secrets/discord_bot_token
+      NODE_OPTIONS: "--max-old-space-size=224"
+    secrets: [db_url, redis_url, role_broker, bot_worker, discord_bot_token]
+    mem_limit: 350m
+  worker:
+    <<: *app
+    command: [node, dist/apps/worker/src/index.js]
+    environment:
+      APP_ENV: production
+      NODE_ENV: production
+      RELEASE_VERSION: ${RELEASE_VERSION:?release commit required}
+      DATABASE_URL_FILE: /run/secrets/db_url
+      REDIS_URL_FILE: /run/secrets/redis_url
+      BOT_WORKER_SECRET_FILE: /run/secrets/bot_worker
+      AI_MASTER_KEY_FILE: /run/secrets/ai_master_key
+      NODE_OPTIONS: "--max-old-space-size=384"
+    secrets: [db_url, redis_url, bot_worker, ai_master_key]
+    mem_limit: 600m
+  web:
+    image: ${RABBIT_WEB_IMAGE:?immutable web digest required}
+    restart: unless-stopped
+    environment:
+      RABBIT_DOMAIN: ${RABBIT_DOMAIN:?domain required}
+    ports: ["80:80", "443:443"]
+    volumes: [caddydata:/data, caddyconfig:/config]
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 80m
+    logging: *logging
+volumes:
+  pgdata:
+  redisdata:
+  caddydata:
+  caddyconfig:
+secrets:
+  db_password:
+    file: ${RABBIT_SECRETS_DIR:?secrets directory required}/db_password
+  db_url:
+    file: ${RABBIT_SECRETS_DIR}/db_url
+  migrate_url:
+    file: ${RABBIT_SECRETS_DIR}/migrate_url
+  redis_url:
+    file: ${RABBIT_SECRETS_DIR}/redis_url
+  redis_config:
+    file: ${RABBIT_SECRETS_DIR}/redis_config
+  session_secret:
+    file: ${RABBIT_SECRETS_DIR}/session_secret
+  role_broker:
+    file: ${RABBIT_SECRETS_DIR}/role_broker
+  bot_worker:
+    file: ${RABBIT_SECRETS_DIR}/bot_worker
+  discord_bot_token:
+    file: ${RABBIT_SECRETS_DIR}/discord_bot_token
+  discord_client_secret:
+    file: ${RABBIT_SECRETS_DIR}/discord_client_secret
+  ai_master_key:
+    file: ${RABBIT_SECRETS_DIR}/ai_master_key
+  evidence_master_key:
+    file: ${RABBIT_SECRETS_DIR}/evidence_master_key

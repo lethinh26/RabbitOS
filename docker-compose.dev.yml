@@ -1,0 +1,33 @@
+name: rabbit-ai-local
+services:
+  db:
+    image: postgres@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32
+    environment:
+      POSTGRES_DB: rabbit_test
+      POSTGRES_USER: rabbit
+      POSTGRES_PASSWORD: rabbit_local_test_only
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pg_test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rabbit -d rabbit_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    command: ["postgres","-c","shared_buffers=128MB","-c","max_connections=40"]
+  redis:
+    image: redis@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f
+    command: ["redis-server","--appendonly","yes","--appendfsync","everysec","--maxmemory","128mb","--maxmemory-policy","noeviction"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis_test:/data
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pg_test:
+  redis_test:
